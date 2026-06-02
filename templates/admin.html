@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Kshitij Mehta Portfolio</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Same style sheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="admin-body">
+
+    <!-- Background Glows -->
+    <div class="radial-bg-glow"></div>
+
+    <div class="nav-container" style="margin-bottom: 40px; padding: 20px 0;">
+        <a href="/" class="logo">KM<span>.</span>Admin</a>
+        {% if not login %}
+        <a href="/admin/logout" class="btn-secondary" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        {% endif %}
+    </div>
+
+    <div style="max-width: 800px; margin: 0 auto;">
+        
+        {% if login %}
+        <!-- Admin Login Card -->
+        <div class="glass-card" style="max-width: 450px; margin: 100px auto;">
+            <h2 style="font-size: 1.8rem; margin-bottom: 20px; text-align: center;">Admin Access</h2>
+            
+            {% if error %}
+            <div class="form-status error" style="display: block; margin-bottom: 20px;">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form action="/admin" method="POST" class="contact-form">
+                <div class="form-group">
+                    <label for="password">Enter Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary" style="justify-content: center; width: 100%; margin-top: 10px;">
+                    <i class="fas fa-sign-in-alt"></i> Access Dashboard
+                </button>
+            </form>
+        </div>
+
+        {% else %}
+        <!-- Admin Dashboard View -->
+        <div class="admin-header">
+            <h1 class="admin-title">Contact Messages</h1>
+            <span class="hero-badge" style="margin-bottom: 0;">{{ messages|length }} Messages Received</span>
+        </div>
+
+        {% if messages|length == 0 %}
+        <div class="glass-card" style="text-align: center; padding: 50px;">
+            <i class="far fa-comments" style="font-size: 3rem; color: var(--text-dim); margin-bottom: 20px;"></i>
+            <h3 style="color: var(--text-muted);">No messages yet!</h3>
+            <p style="color: var(--text-dim); font-size: 0.95rem;">Messages submitted via the contact form will appear here.</p>
+        </div>
+        {% else %}
+        <div class="admin-grid">
+            {% for msg in messages %}
+            <div class="glass-card message-card" id="msg-{{ msg.id }}">
+                <div class="message-meta">
+                    <div>
+                        <span class="message-sender">{{ msg.name }}</span>
+                        <a href="mailto:{{ msg.email }}" class="message-email" id="msg-email-{{ msg.id }}">{{ msg.email }}</a>
+                    </div>
+                    <span class="message-date">{{ msg.timestamp }}</span>
+                </div>
+                <h3 class="message-subject">Sub: {{ msg.subject }}</h3>
+                <p class="message-body">{{ msg.message }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% endif %}
+    </div>
+
+</body>
+</html>
